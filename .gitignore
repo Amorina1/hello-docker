@@ -1,1 +1,4 @@
 env.js
+# Never commit real secrets
+k8s/secret.yaml
+*.secret.yaml
