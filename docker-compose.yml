@@ -1,7 +1,6 @@
 version: "3.8"
 services:
   web:
-    #image: node:20
     build:
       context: "./web"
       target: "base"
@@ -21,7 +20,6 @@ services:
       - api
 
   api:
-    #image: node:20-slim
     build:
       context: "./api"
       target: "base"
@@ -35,7 +33,6 @@ services:
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_DATABASE: hello
-      # DB_PORT: 5432
     init: true
     command: sh -c "npm install && npm start"
     ports:
