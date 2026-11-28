@@ -1,6 +1,5 @@
 const { Pool } = require("pg");
 
-// Create Postgres connection
 const db = new Pool({
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
