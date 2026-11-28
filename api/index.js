@@ -4,12 +4,10 @@ const db = require("./db");
 
 const port = process.env.PORT || 4000;
 
-// Create Express app
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-// Route GET:/api/hello
 app.get("/api/hello", async (req, res) => {
   const messages = [`Hello from api (${process.env.HOSTNAME})`];
   try {
