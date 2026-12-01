@@ -1,57 +1,37 @@
-version: "3.8"
 services:
   web:
-    build:
-      context: "./web"
-      target: "base"
-    volumes:
-      - ./web:/app
-      - ./web/docker-entrypoint.sh:/docker-entrypoint.sh
-    working_dir: /app
+    build: ./web
+    image: amorina1/hello-web:latest
     environment:
-      NODE_ENV: development
-      PORT: 3000
       API_BASEURL: http://localhost:4001
-    init: true
-    command: sh -c "npm install && npm run envsubst && npm start"
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       - api
 
   api:
-    build:
-      context: "./api"
-      target: "base"
-    volumes:
-      - ./api:/app
-    working_dir: /app
+    build: ./api
+    image: amorina1/hello-api:latest
     environment:
-      NODE_ENV: development
-      PORT: 4001
+      PORT: 4000
       DB_HOST: db
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_DATABASE: hello
-    init: true
-    command: sh -c "npm install && npm start"
     ports:
-      - "4001:4001"
+      - "4001:4000"
     depends_on:
       - db
 
   db:
-    image: postgres
-    volumes:
-      - postgres-data:/var/lib/postgresql/data:delegated
-      - ./db/initdb.d:/docker-entrypoint-initdb.d/
+    image: postgres:16-alpine
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=hello
-    ports:
-      - "5432:5432"
-    restart: always
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hello
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/initdb.d:/docker-entrypoint-initdb.d/
 
 volumes:
   postgres-data:

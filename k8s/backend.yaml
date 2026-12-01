@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: api
-          image: hello-api:latest
-          imagePullPolicy: IfNotPresent
+          image: amorina1/hello-api:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 4000
           env:

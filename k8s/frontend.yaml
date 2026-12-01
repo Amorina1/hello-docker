@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: web
-          image: hello-web:latest
-          imagePullPolicy: IfNotPresent
+          image: amorina1/hello-web:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
           env:
